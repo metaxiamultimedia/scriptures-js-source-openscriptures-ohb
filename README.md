@@ -1,8 +1,6 @@
 # @metaxia/scriptures-source-openscriptures-ohb
 
-It is a data source for [GematriaBible.com](https://gematriabible.com) — an interlinear Bible with gematria values and Strong's numbers.
-
-Open Scriptures Hebrew Bible (Hebrew) data for [@metaxia/scriptures](https://github.com/metaxiamultimedia/scriptures-js).
+Open Scriptures Hebrew Bible (Hebrew) data for [@metaxia/scriptures](https://github.com/metaxiamultimedia/scriptures-js). Source: Open Scriptures.
 
 ## Source
 

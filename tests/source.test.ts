@@ -43,8 +43,8 @@ describe('word data', () => {
   });
 });
 
-describe('maqqef word segmentation (#3)', () => {
-  // Decision (finalized): maqqef-joined units are kept as SEPARATE words — each
+describe('maqqef word segmentation', () => {
+  // Maqqef-joined units are SEPARATE words — each
   // maqqef element has its own lexical identity + Strong's, so its own box. The
   // connection is preserved as a maqaf item in metadata.sequence. Verse gematria
   // totals are unaffected (sum of parts = whole); only word counts differ.
@@ -127,7 +127,7 @@ describe('special letters: WLC only (3.0.0)', () => {
   });
 });
 
-describe('Masoretic punctuation preservation (#5)', () => {
+describe('Masoretic punctuation preservation', () => {
   const load = async (...p: string[]) =>
     JSON.parse(
       await readFile(join(__dirname, '..', 'data', 'openscriptures-OHB', ...p), 'utf-8')

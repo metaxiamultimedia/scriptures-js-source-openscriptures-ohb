@@ -1,19 +1,11 @@
 # Publish this @metaxia/* package to npm with provenance.
 #
-# Why this lives on GitHub and not GitLab: npm Trusted Publishing (OIDC) only
-# accepts a fixed set of issuers — GitHub Actions is supported, self-managed
-# GitLab (gitlab.metaxia.media) is NOT. So GitLab stays canonical for dev and
-# mirrors main+tags here; this workflow does the keyless, provenance-signed
-# publish. No npm token is stored anywhere — auth is GitHub's OIDC.
+# npm Trusted Publishing (OIDC) authenticates this workflow; no npm token is
+# stored.
 #
-# One-time setup on npmjs.com (per package): configure a Trusted Publisher for
-# this package → its metaxiamultimedia GitHub repo, workflow "release.yml".
-# Until then, publish fails closed (no token fallback).
-#
-# Trigger: a semver tag (v1.2.3) pushed by the GitLab sync. The tag MUST match
-# package.json version — we verify, not mutate, to preserve the hand-kept
-# tag==version discipline. This file is byte-identical across every scriptures-js
-# package repo (it reads name/version from package.json).
+# Trigger: a semver tag (v1.2.3). The tag MUST match package.json version; the
+# workflow checks it and does not change it. The same workflow is used in each
+# scriptures-js package repo (it reads name/version from package.json).
 
 name: release
 on:

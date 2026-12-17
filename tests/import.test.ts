@@ -128,7 +128,7 @@ function parseOsisBroken(xml: string): ParsedVerse[] {
             const elem = content as Record<string, unknown>;
 
             if (elem['#text']) {
-              // OLD BUG: Skip ALL elements with @_type, including x-ketiv
+              // Skips ALL elements with @_type, including x-ketiv
               if (elem['@_type']) {
                 return;
               }
@@ -153,7 +153,7 @@ function parseOsisBroken(xml: string): ParsedVerse[] {
               }
             }
 
-            // OLD BUG: Recurse into ALL children including note/catchWord/rdg
+            // Recurses into ALL children, including note/catchWord/rdg
             for (const [key, value] of Object.entries(elem)) {
               if (!key.startsWith('@_') && key !== '#text') {
                 extractWords(value);
@@ -501,8 +501,8 @@ describe('Strong\'s number extraction', () => {
     expect(extractStrongs('c/559')).toEqual(['H559']);
   });
 
-  it('BUG: should extract Strong\'s numbers with 1-2 digits', () => {
-    // These FAIL with current regex (\d{3,5} requires 3+ digits)
+  it('should extract Strong\'s numbers with 1-2 digits', () => {
+    // 1- and 2-digit Strong's numbers
     // H1 = אָב (father), H6 = אָבַד (perish), H14 = אָבָה (consent)
     // H85 = אַבְרָהָם (Abraham), H26 = אֲבִיגַיִל (Abigail)
     expect(extractStrongs('1')).toEqual(['H1']);
@@ -514,7 +514,7 @@ describe('Strong\'s number extraction', () => {
     expect(extractStrongs('l/26')).toEqual(['H26']);
   });
 
-  it('BUG: should extract Strong\'s with letter suffix (e.g., "1471 a")', () => {
+  it('should extract Strong\'s with letter suffix (e.g., "1471 a")', () => {
     // Lemmas often have a letter suffix for disambiguation
     expect(extractStrongs('1471 a')).toEqual(['H1471']);
     expect(extractStrongs('7227 a')).toEqual(['H7227']);
@@ -536,8 +536,8 @@ describe('Strong\'s number extraction', () => {
   });
 });
 
-describe('actual data - short Strong\'s numbers bug', () => {
-  it('BUG: 1 Chronicles 1:27 - Abraham (H85) should have strongs', async () => {
+describe('actual data - short Strong\'s numbers are normalized', () => {
+  it('1 Chronicles 1:27 - Abraham (H85) should have strongs', async () => {
     // אַבְרָהָם (Abraham) has lemma "85" - a 2-digit Strong's number
     const dataPath = join(__dirname, '..', 'data', 'openscriptures-OHB', '1Chr', '1', '27.json');
     const data = JSON.parse(await readFile(dataPath, 'utf-8'));
@@ -549,11 +549,11 @@ describe('actual data - short Strong\'s numbers bug', () => {
 
     expect(abrahamWord).toBeDefined();
     expect(abrahamWord.lemma).toBe('85');
-    // BUG: This should have strongs: ['H85'] but the regex misses 2-digit numbers
+    // 2-digit lemma "85" gives strongs ['H85']
     expect(abrahamWord.strongs).toEqual(['H85']);
   });
 
-  it('BUG: Jeremiah 6:21 - perish verb (H6) should have strongs', async () => {
+  it('Jeremiah 6:21 - perish verb (H6) should have strongs', async () => {
     // יאבדו (they will perish) has lemma "6" - a 1-digit Strong's number
     const dataPath = join(__dirname, '..', 'data', 'openscriptures-OHB', 'Jer', '6', '21.json');
     const data = JSON.parse(await readFile(dataPath, 'utf-8'));
@@ -564,11 +564,11 @@ describe('actual data - short Strong\'s numbers bug', () => {
     );
 
     expect(perishWord).toBeDefined();
-    // BUG: This should have strongs: ['H6'] but the regex misses 1-digit numbers
+    // 1-digit lemma "6" gives strongs ['H6']
     expect(perishWord.strongs).toEqual(['H6']);
   });
 
-  it('BUG: 1 Chronicles 10:4 - consent verb (H14) should have strongs', async () => {
+  it('1 Chronicles 10:4 - consent verb (H14) should have strongs', async () => {
     // אָבָה (he was willing) has lemma "14" - a 2-digit Strong's number
     const dataPath = join(__dirname, '..', 'data', 'openscriptures-OHB', '1Chr', '10', '4.json');
     const data = JSON.parse(await readFile(dataPath, 'utf-8'));
@@ -578,11 +578,11 @@ describe('actual data - short Strong\'s numbers bug', () => {
     );
 
     expect(consentWord).toBeDefined();
-    // BUG: This should have strongs: ['H14'] but the regex misses 2-digit numbers
+    // 2-digit lemma "14" gives strongs ['H14']
     expect(consentWord.strongs).toEqual(['H14']);
   });
 
-  it('BUG: Exodus 10:6 - father noun (H1) should have strongs', async () => {
+  it('Exodus 10:6 - father noun (H1) should have strongs', async () => {
     // אֲבֹתֶיךָ (your fathers) has lemma "1" - a 1-digit Strong's number (H1 = אָב father)
     const dataPath = join(__dirname, '..', 'data', 'openscriptures-OHB', 'Exod', '10', '6.json');
     const data = JSON.parse(await readFile(dataPath, 'utf-8'));
@@ -749,7 +749,7 @@ describe('special letters (litterae majusculae/minusculae/suspensae)', () => {
 
   it('Deut 6:4 - records special-letter metadata (type + consonant index)', async () => {
     const data = await read('Deut', '6', '4');
-    // WLC-marked letters now also carry tradition/source provenance (#2).
+    // WLC-marked letters also carry tradition/source provenance.
     expect(data.words[0].metadata.specialLetters).toMatchObject([
       { type: 'large', char: 'ע', index: 2, tradition: 'leningrad' },
     ]);
